@@ -1,0 +1,459 @@
+{
+  "xiona_version": "0.1.0",
+  "timestamp": "2026-12-07T02:24:44Z",
+  "hardware": {
+    "platform": "Linux",
+    "os_release": "6.1.189+",
+    "python": "3.13.18",
+    "cpu": {
+      "arch": "x86_64",
+      "vendor": "GenuineIntel",
+      "brand": "Intel(R) Xeon(R) Processor @ 2.60GHz",
+      "logical_cores": 2,
+      "physical_cores": 1,
+      "effective_cores": 2.0,
+      "flags": [
+        "3dnowprefetch",
+        "abm",
+        "adx",
+        "aes",
+        "apic",
+        "arat",
+        "arch_capabilities",
+        "avx",
+        "avx2",
+        "avx512_bitalg",
+        "avx512_vbmi2",
+        "avx512_vnni",
+        "avx512_vpopcntdq",
+        "avx512bw",
+        "avx512cd",
+        "avx512dq",
+        "avx512f",
+        "avx512ifma",
+        "avx512vbmi",
+        "avx512vl",
+        "bmi1",
+        "bmi2",
+        "clflush",
+        "clflushopt",
+        "clwb",
+        "cmov",
+        "constant_tsc",
+        "cpuid",
+        "cpuid_fault",
+        "cx16",
+        "cx8",
+        "de",
+        "erms",
+        "f16c",
+        "fma",
+        "fpu",
+        "fsgsbase",
+        "fsrm",
+        "fxsr",
+        "gfni",
+        "hle",
+        "ht",
+        "hypervisor",
+        "ibpb",
+        "ibrs",
+        "ibrs_enhanced",
+        "invpcid",
+        "invpcid_single",
+        "lahf_lm",
+        "lm",
+        "mca",
+        "mce",
+        "md_clear",
+        "mmx",
+        "movbe",
+        "msr",
+        "mtrr",
+        "nonstop_tsc",
+        "nopl",
+        "nx",
+        "pae",
+        "pat",
+        "pcid",
+        "pclmulqdq",
+        "pdpe1gb",
+        "pge",
+        "pni",
+        "popcnt",
+        "pse",
+        "pse36",
+        "rdpid",
+        "rdrand",
+        "rdseed",
+        "rdtscp",
+        "rep_good",
+        "rtm",
+        "sep",
+        "sha_ni",
+        "smap",
+        "smep",
+        "ss",
+        "ssbd",
+        "sse",
+        "sse2",
+        "sse4_1",
+        "sse4_2",
+        "ssse3",
+        "stibp",
+        "syscall",
+        "tsc",
+        "tsc_adjust",
+        "tsc_deadline_timer",
+        "tsc_known_freq",
+        "umip",
+        "vaes",
+        "vme",
+        "vpclmulqdq",
+        "x2apic",
+        "xgetbv1",
+        "xsave",
+        "xsavec",
+        "xsaveopt",
+        "xsaves",
+        "xtopology"
+      ],
+      "simd_level": "avx512_vnni",
+      "supports_avx": true,
+      "supports_avx2": true,
+      "supports_avx512": true,
+      "supports_vnni": true,
+      "supports_neon": false,
+      "supports_f16c": true,
+      "supports_fma": true,
+      "l3_cache_mb": 54.0
+    },
+    "memory": {
+      "total_mb": 1982.8,
+      "available_mb": 1482.1,
+      "used_mb": 500.8,
+      "host_total_mb": 1982.8,
+      "cgroup_limit_mb": null,
+      "swap_total_mb": 0.0,
+      "swap_free_mb": 0.0,
+      "available_ratio": 0.7475
+    },
+    "gpus": [],
+    "process_rss_mb": 65.7
+  },
+  "profile": {
+    "spec": {
+      "name": "low_end",
+      "label": "Profile A — Low-End",
+      "min_available_ram_mb": 512.0,
+      "min_total_ram_mb": 1024.0,
+      "max_recommended_model_params_b": 1.5,
+      "preferred_quantizations": [
+        "Q4_K_M",
+        "Q4_0",
+        "Q5_K_M",
+        "Q8_0",
+        "INT8",
+        "INT4"
+      ],
+      "n_ctx": 2048,
+      "max_new_tokens": 512,
+      "n_batch": 128,
+      "thread_fraction": 1.0,
+      "memory_budget_fraction": 0.62,
+      "parallel_slots": 1,
+      "allow_local_image_gen": false,
+      "image_max_side": 256,
+      "reasoning_passes": 1,
+      "embedding_batch_size": 16
+    },
+    "auto_selected": true,
+    "reasons": [
+      "standard: needs >= 8192 MB total RAM, have 1983 MB",
+      "high_performance: needs >= 32768 MB total RAM, have 1983 MB",
+      "Selected low_end: 2 effective cores, 1482/1983 MB RAM available, SIMD=avx512_vnni, GPUs=0"
+    ],
+    "degraded": false,
+    "effective_n_ctx": 2048,
+    "effective_threads": 2,
+    "model_ram_budget_mb": 918.9,
+    "gpu_layers": 0,
+    "pressure_level": "normal"
+  },
+  "language_detection": {
+    "texts_per_second": 2152.6,
+    "tier1_accuracy": 1.0,
+    "tier1_macro_f1": 1.0,
+    "per_language_f1": {
+      "ar": 1.0,
+      "de": 1.0,
+      "en": 1.0,
+      "es": 1.0,
+      "fa": 1.0,
+      "fr": 1.0,
+      "hi": 1.0,
+      "ja": 1.0,
+      "ko": 1.0,
+      "ru": 1.0,
+      "tr": 1.0,
+      "zh": 1.0
+    }
+  },
+  "memory": {
+    "n_vectors": 1000,
+    "dimension": 4096,
+    "vector_backend": "faiss.IndexIDMap2(IndexFlatIP)",
+    "embed_texts_per_second": 1459.4,
+    "bulk_faiss_add_ms": 10.01,
+    "faiss_query_k5_ms": {
+      "mean": 0.6043,
+      "p50": 0.5979,
+      "p95": 0.6443
+    },
+    "faiss_delete_100_ms": 1.176,
+    "deleted_count": 100,
+    "full_engine_remember_ms": {
+      "mean": 4.7358,
+      "p50": 4.5901,
+      "p95": 6.5351
+    }
+  },
+  "retrieval_quality": {
+    "suite": "multilingual_retrieval_v1",
+    "embedder": "xiona-hashed-multilingual-tfidf-v1",
+    "is_semantic_neural": false,
+    "k": 3,
+    "recall_at_3": 1.0,
+    "mrr_at_3": 1.0,
+    "ndcg_at_3": 1.0,
+    "avg_query_latency_ms": 0.925,
+    "note": "Lexical TF-IDF matches overlapping terms across scripts; neural E5 embeddings improve cross-lingual paraphrase recall where vocabulary does not overlap."
+  },
+  "gguf_inference": {
+    "model_file": "Qwen2.5-0.5B-Instruct-Q4_K_M.gguf",
+    "n_ctx": 2048,
+    "threads": {
+      "1": {
+        "load_seconds": 0.42,
+        "rss_delta_mb": 585.8,
+        "ttft_ms_mean": 294.6,
+        "decode_tokens_per_second_mean": 15.29,
+        "decode_runs": [
+          15.69,
+          16.11,
+          15.08,
+          14.3
+        ],
+        "prefill_tokens_per_second_mean": 134.08,
+        "sample_outputs": [
+          "Local AI inference enhances user privacy by reducing the need for global data storage and processing, thereby protecting individual data from being accessed or analyzed globally.",
+          "128 multiplied by 24 equals 3072."
+        ]
+      },
+      "2": {
+        "load_seconds": 0.315,
+        "rss_delta_mb": 580.5,
+        "ttft_ms_mean": 292.2,
+        "decode_tokens_per_second_mean": 25.5,
+        "decode_runs": [
+          26.63,
+          23.9,
+          26.5,
+          24.96
+        ],
+        "prefill_tokens_per_second_mean": 132.82,
+        "sample_outputs": [
+          "Local AI inference enhances user privacy by reducing the need for global data storage and processing, thereby protecting individual data from being accessed or analyzed globally.",
+          "128 multiplied by 24 equals 3072."
+        ]
+      }
+    },
+    "threads_2_vs_1_speedup": 1.668
+  },
+  "multilingual_model_comparison": {
+    "cases_language_count": 7,
+    "models": {
+      "Qwen2.5-0.5B-Instruct-Q4_K_M": {
+        "rss_mb": 645.9,
+        "rss_delta_mb": 580.1,
+        "n_ctx": 1024,
+        "passed": 6,
+        "total": 7,
+        "mean_decode_tok_s": 18.75,
+        "cases": [
+          {
+            "lang": "en",
+            "factual_hit": true,
+            "native_script_ok": true,
+            "passed": true,
+            "decode_tok_s": 18.59,
+            "output": "144"
+          },
+          {
+            "lang": "fa",
+            "factual_hit": false,
+            "native_script_ok": true,
+            "passed": false,
+            "decode_tok_s": 21.68,
+            "output": "ایرانیه"
+          },
+          {
+            "lang": "ar",
+            "factual_hit": true,
+            "native_script_ok": true,
+            "passed": true,
+            "decode_tok_s": 14.21,
+            "output": "باريس"
+          },
+          {
+            "lang": "de",
+            "factual_hit": true,
+            "native_script_ok": true,
+            "passed": true,
+            "decode_tok_s": 24.11,
+            "output": "Berlin"
+          },
+          {
+            "lang": "fr",
+            "factual_hit": true,
+            "native_script_ok": true,
+            "passed": true,
+            "decode_tok_s": 14.24,
+            "output": "Tokyo"
+          },
+          {
+            "lang": "es",
+            "factual_hit": true,
+            "native_script_ok": true,
+            "passed": true,
+            "decode_tok_s": 12.44,
+            "output": "42"
+          },
+          {
+            "lang": "zh",
+            "factual_hit": true,
+            "native_script_ok": true,
+            "passed": true,
+            "decode_tok_s": 25.98,
+            "output": "北京"
+          }
+        ]
+      },
+      "Qwen2.5-1.5B-Instruct-Q4_K_M": {
+        "rss_mb": 1477.0,
+        "rss_delta_mb": 1411.2,
+        "n_ctx": 1024,
+        "passed": 7,
+        "total": 7,
+        "mean_decode_tok_s": 8.79,
+        "cases": [
+          {
+            "lang": "en",
+            "factual_hit": true,
+            "native_script_ok": true,
+            "passed": true,
+            "decode_tok_s": 8.23,
+            "output": "144"
+          },
+          {
+            "lang": "fa",
+            "factual_hit": true,
+            "native_script_ok": true,
+            "passed": true,
+            "decode_tok_s": 8.55,
+            "output": "تهران"
+          },
+          {
+            "lang": "ar",
+            "factual_hit": true,
+            "native_script_ok": true,
+            "passed": true,
+            "decode_tok_s": 6.52,
+            "output": "باريس"
+          },
+          {
+            "lang": "de",
+            "factual_hit": true,
+            "native_script_ok": true,
+            "passed": true,
+            "decode_tok_s": 12.82,
+            "output": "Berlin"
+          },
+          {
+            "lang": "fr",
+            "factual_hit": true,
+            "native_script_ok": true,
+            "passed": true,
+            "decode_tok_s": 6.44,
+            "output": "Tokyo"
+          },
+          {
+            "lang": "es",
+            "factual_hit": true,
+            "native_script_ok": true,
+            "passed": true,
+            "decode_tok_s": 6.23,
+            "output": "42"
+          },
+          {
+            "lang": "zh",
+            "factual_hit": true,
+            "native_script_ok": true,
+            "passed": true,
+            "decode_tok_s": 12.73,
+            "output": "北京"
+          }
+        ],
+        "note": "Measured directly in an isolated subprocess at n_ctx=1024; production ModelManagementSystem blocks this model under Profile A because estimated RAM exceeds the safe budget."
+      }
+    },
+    "ram_gate": {
+      "qwen2.5-0.5b-instruct-q4_k_m": {
+        "approx_ram_mb": 600,
+        "allowed_under_active_profile": true,
+        "reason": "fits within safe RAM budget"
+      },
+      "smollm2-135m-instruct-q8_0": {
+        "approx_ram_mb": 180,
+        "allowed_under_active_profile": true,
+        "reason": "fits within safe RAM budget"
+      },
+      "qwen2.5-1.5b-instruct-q4_k_m": {
+        "approx_ram_mb": 1500,
+        "allowed_under_active_profile": false,
+        "reason": "Estimated 1500 MB exceeds safe RAM budget 895 MB (available=1444 MB). Choose a smaller model or stronger quantization."
+      },
+      "llama-3.2-3b-instruct-q4_k_m": {
+        "approx_ram_mb": 2200,
+        "allowed_under_active_profile": false,
+        "reason": "Estimated 2200 MB exceeds safe RAM budget 895 MB (available=1444 MB). Choose a smaller model or stronger quantization."
+      }
+    }
+  },
+  "xiona_native_nn": {
+    "provenance": "XIONA_FROM_SCRATCH",
+    "unique_parameters": 809728,
+    "tokenizer": {
+      "vocab_size": 557,
+      "num_texts": 128,
+      "total_chars": 15424,
+      "total_tokens": 3312,
+      "training_seconds": 0.0187,
+      "chars_per_token": 4.657
+    },
+    "val_loss_before": 6.34264,
+    "val_loss_after": 0.20977,
+    "val_perplexity_before": 568.2942,
+    "val_perplexity_after": 1.2334,
+    "training_seconds": 2.654,
+    "train_tokens_per_second": 7717.0,
+    "pytorch_kv_cache_16tok_seconds": 0.0247,
+    "pytorch_generated_text": "Local AI runs models on your own device without cloud APIs.",
+    "onnx_export_max_abs_diff": 5e-06,
+    "onnx_fp32_mb": 3.741,
+    "onnx_int8_mb": 1.305,
+    "onnx_fp32_16step_seconds": 0.0178,
+    "onnx_int8_16step_seconds": 0.0152,
+    "note": "ONNX v1 graph recomputes prefill each step (no external KV-cache inputs yet); PyTorch & llama.cpp backends use KV-cache decoding."
+  }
+}

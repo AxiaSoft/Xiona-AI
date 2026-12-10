@@ -1,0 +1,63 @@
+# Adaptive hardware execution profiles.
+# XIONA detects CPU ISA, physical cores, cgroup-aware RAM, swap and GPU memory,
+# then selects the highest profile whose minimum constraints are satisfied.
+# A live RAM watchdog can temporarily degrade limits under memory pressure.
+
+profiles:
+  low_end:
+    label: "Profile A — Low-End"
+    min_available_ram_mb: 512
+    min_total_ram_mb: 1024
+    max_recommended_model_params_b: 1.5
+    preferred_quantizations: ["Q4_K_M", "Q4_0", "Q5_K_M", "Q8_0", "INT8", "INT4"]
+    n_ctx: 2048
+    max_new_tokens: 512
+    n_batch: 128
+    thread_fraction: 1.0          # fraction of effective logical cores (cgroup/affinity aware)
+    memory_budget_fraction: 0.62  # max fraction of *available* RAM a model may occupy (192MB reserve also enforced)
+    parallel_slots: 1             # sequential task execution
+    allow_local_image_gen: false
+    image_max_side: 256
+    reasoning_passes: 1
+    embedding_batch_size: 16
+
+  standard:
+    label: "Profile B — Standard"
+    min_available_ram_mb: 4096
+    min_total_ram_mb: 8192
+    max_recommended_model_params_b: 8.0
+    preferred_quantizations: ["Q4_K_M", "Q5_K_M", "Q6_K", "Q8_0", "FP16", "INT8"]
+    n_ctx: 4096
+    max_new_tokens: 1024
+    n_batch: 256
+    thread_fraction: 1.0
+    memory_budget_fraction: 0.55
+    parallel_slots: 2
+    allow_local_image_gen: true
+    image_max_side: 512
+    reasoning_passes: 2
+    embedding_batch_size: 32
+
+  high_performance:
+    label: "Profile C — High Performance"
+    min_available_ram_mb: 16384
+    min_total_ram_mb: 32768
+    requires_gpu_or_cores: 16
+    max_recommended_model_params_b: 70.0
+    preferred_quantizations: ["Q8_0", "Q6_K", "Q5_K_M", "FP16", "BF16"]
+    n_ctx: 8192
+    max_new_tokens: 2048
+    n_batch: 512
+    thread_fraction: 1.0
+    memory_budget_fraction: 0.65
+    parallel_slots: 4
+    allow_local_image_gen: true
+    image_max_side: 1024
+    reasoning_passes: 3
+    embedding_batch_size: 64
+
+# Under memory pressure, shrink context before evicting models.
+pressure_thresholds:
+  warn_available_ratio: 0.25
+  critical_available_ratio: 0.12
+  degraded_n_ctx_floor: 512

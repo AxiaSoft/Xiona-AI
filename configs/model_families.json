@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "independence_policy": {
+    "external_pretrained_weights_allowed": false,
+    "external_model_outputs_allowed": false,
+    "initialization": "random",
+    "weight_transfer_between_families_allowed": false
+  },
+  "language_target": {
+    "goal_count": 100,
+    "uniform_quality_claim": false,
+    "evaluation_required_per_language": true
+  },
+  "families": [
+    {
+      "id": "xio",
+      "display_name": "Xio",
+      "task": "general_text",
+      "modality": "text",
+      "status": "pilot_ready",
+      "from_scratch_training_supported": true,
+      "implementation": "XionaTransformer",
+      "pilot_only": true,
+      "pilot_architecture": {
+        "d_model": 128,
+        "n_layers": 4,
+        "n_heads": 4,
+        "n_kv_heads": 2,
+        "d_ff": 352,
+        "max_seq_len": 256,
+        "dropout": 0.0,
+        "tie_embeddings": true
+      },
+      "note": "The existing XIONA decoder-only Transformer can train from random initialization. This pilot is for validating the pipeline, not a production multilingual foundation model."
+    },
+    {
+      "id": "xode",
+      "display_name": "Xode",
+      "task": "code_generation",
+      "modality": "text",
+      "status": "pilot_ready",
+      "from_scratch_training_supported": true,
+      "implementation": "XionaTransformer",
+      "pilot_only": true,
+      "pilot_architecture": {
+        "d_model": 128,
+        "n_layers": 4,
+        "n_heads": 4,
+        "n_kv_heads": 2,
+        "d_ff": 352,
+        "max_seq_len": 512,
+        "dropout": 0.0,
+        "tie_embeddings": true
+      },
+      "note": "The bounded code-only pilot can train from random initialization. A rights-reviewed code corpus and executable code-quality evaluation are still required; this is not a production coding model."
+    },
+    {
+      "id": "hoto",
+      "display_name": "Hoto",
+      "task": "image_generation",
+      "modality": "image",
+      "status": "planned",
+      "from_scratch_training_supported": false,
+      "implementation": null,
+      "pilot_only": true,
+      "pilot_architecture": null,
+      "note": "No image weights, encoders, text encoders, or generated labels from external models are permitted; architecture and licensed image corpus are not yet selected."
+    },
+    {
+      "id": "dio",
+      "display_name": "Dio",
+      "task": "video_generation",
+      "modality": "video",
+      "status": "planned",
+      "from_scratch_training_supported": false,
+      "implementation": null,
+      "pilot_only": true,
+      "pilot_architecture": null,
+      "note": "No video weights or external-model-generated labels are permitted; architecture, temporal evaluation, licensed video corpus, and training hardware are not yet selected."
+    }
+  ]
+}

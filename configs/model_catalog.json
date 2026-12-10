@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "note": "Third-party pretrained model downloads are disabled. Only the independently trained XIONA families Xio, Xode, Hoto, and Dio are in scope.",
+  "models": []
+}

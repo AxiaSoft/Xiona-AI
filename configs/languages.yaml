@@ -1,0 +1,35 @@
+# Multilingual registry. Tier 1 languages receive first-class evaluation suites,
+# native-script tests, prompt metadata and RTL handling.
+# Additional ISO-639-1 codes are accepted dynamically with script-based RTL detection.
+
+tier_1:
+  - { code: "fa", name: "Persian",   native: "فارسی",     script: "Arab", rtl: true,  family: "Indo-Iranian" }
+  - { code: "en", name: "English",   native: "English",   script: "Latn", rtl: false, family: "Germanic" }
+  - { code: "ar", name: "Arabic",    native: "العربية",   script: "Arab", rtl: true,  family: "Semitic" }
+  - { code: "de", name: "German",    native: "Deutsch",   script: "Latn", rtl: false, family: "Germanic" }
+  - { code: "fr", name: "French",    native: "Français",  script: "Latn", rtl: false, family: "Romance" }
+  - { code: "es", name: "Spanish",   native: "Español",   script: "Latn", rtl: false, family: "Romance" }
+  - { code: "zh", name: "Chinese",   native: "中文",       script: "Hans", rtl: false, family: "Sinitic" }
+  - { code: "ja", name: "Japanese",  native: "日本語",     script: "Jpan", rtl: false, family: "Japonic" }
+  - { code: "ko", name: "Korean",    native: "한국어",     script: "Kore", rtl: false, family: "Koreanic" }
+  - { code: "ru", name: "Russian",   native: "Русский",   script: "Cyrl", rtl: false, family: "Slavic" }
+  - { code: "tr", name: "Turkish",   native: "Türkçe",    script: "Latn", rtl: false, family: "Turkic" }
+  - { code: "hi", name: "Hindi",     native: "हिन्दी",     script: "Deva", rtl: false, family: "Indo-Aryan" }
+
+tier_2:
+  - { code: "ur", name: "Urdu",       native: "اردو",      script: "Arab", rtl: true }
+  - { code: "he", name: "Hebrew",     native: "עברית",     script: "Hebr", rtl: true }
+  - { code: "it", name: "Italian",    native: "Italiano",  script: "Latn", rtl: false }
+  - { code: "pt", name: "Portuguese", native: "Português", script: "Latn", rtl: false }
+  - { code: "nl", name: "Dutch",      native: "Nederlands",script: "Latn", rtl: false }
+  - { code: "pl", name: "Polish",     native: "Polski",    script: "Latn", rtl: false }
+  - { code: "uk", name: "Ukrainian",  native: "Українська",script: "Cyrl", rtl: false }
+  - { code: "vi", name: "Vietnamese", native: "Tiếng Việt",script: "Latn", rtl: false }
+  - { code: "th", name: "Thai",       native: "ไทย",       script: "Thai", rtl: false }
+  - { code: "id", name: "Indonesian", native: "Bahasa Indonesia", script: "Latn", rtl: false }
+  - { code: "sw", name: "Swahili",    native: "Kiswahili", script: "Latn", rtl: false }
+  - { code: "bn", name: "Bengali",    native: "বাংলা",     script: "Beng", rtl: false }
+  - { code: "ta", name: "Tamil",      native: "தமிழ்",     script: "Taml", rtl: false }
+
+rtl_scripts: ["Arab", "Hebr", "Syrc", "Thaa", "Nkoo", "Adlm"]
+default_language: "auto"
